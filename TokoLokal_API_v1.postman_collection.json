@@ -1,0 +1,331 @@
+{
+  "info": {
+    "name": "TokoLokal API v1 — Produk",
+    "description": "Dokumentasi RESTful API v1 entitas Produk untuk aplikasi TokoLokal.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_SANCTUM_BEARER_TOKEN",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET Daftar Produk (Filter & Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk?q=Basreng&kategori_id=1&per_page=10&page=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"],
+          "query": [
+            { "key": "q", "value": "Basreng" },
+            { "key": "kategori_id", "value": "1" },
+            { "key": "per_page", "value": "10" },
+            { "key": "page", "value": "1" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK — Daftar Produk",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk?q=Basreng&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk"],
+              "query": [
+                { "key": "q", "value": "Basreng" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar produk berhasil diambil.\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 3,\n        \"kategori_id\": 1,\n        \"kategori\": {\n          \"id\": 1,\n          \"nama_kategori\": \"Makanan Ringan\"\n        },\n        \"nama_produk\": \"Basreng Pedas Daun Jeruk\",\n        \"slug\": \"basreng-pedas-daun-jeruk-a1b2c3\",\n        \"harga\": 15000,\n        \"stok\": 25,\n        \"status_stok\": \"tersedia\",\n        \"deskripsi\": \"Camilan gurih renyah khas lokal.\",\n        \"foto_url\": \"http://127.0.0.1:8000/storage/produk/produk_20261215190000_uuid.jpg\",\n        \"created_at\": \"2026-12-15T12:00:00.000000Z\",\n        \"updated_at\": \"2026-12-15T12:00:00.000000Z\"\n      }\n    ],\n    \"meta\": {\n      \"current_page\": 1,\n      \"per_page\": 10,\n      \"total\": 1,\n      \"last_page\": 1\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. GET Detail Produk",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/3",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "3"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK — Detail Produk",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk/3",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk", "3"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Detail produk berhasil diambil.\",\n  \"data\": {\n    \"id\": 3,\n    \"kategori_id\": 1,\n    \"kategori\": {\n      \"id\": 1,\n      \"nama_kategori\": \"Makanan Ringan\"\n    },\n    \"nama_produk\": \"Basreng Pedas Daun Jeruk\",\n    \"slug\": \"basreng-pedas-daun-jeruk-a1b2c3\",\n    \"harga\": 15000,\n    \"stok\": 25,\n    \"status_stok\": \"tersedia\",\n    \"deskripsi\": \"Camilan gurih renyah khas lokal.\",\n    \"foto_url\": \"http://127.0.0.1:8000/storage/produk/produk_20261215190000_uuid.jpg\",\n    \"created_at\": \"2026-12-15T12:00:00.000000Z\",\n    \"updated_at\": \"2026-12-15T12:00:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. POST Tambah Produk Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Keripik Singkong Original\",\n  \"harga\": 12000,\n  \"stok\": 15,\n  \"deskripsi\": \"Keripik singkong renyah tanpa pengawet.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created — Produk Dibuat",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Keripik Singkong Original\",\n  \"harga\": 12000,\n  \"stok\": 15,\n  \"deskripsi\": \"Keripik singkong renyah tanpa pengawet.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk"]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil ditambahkan.\",\n  \"data\": {\n    \"id\": 4,\n    \"kategori_id\": 1,\n    \"kategori\": {\n      \"id\": 1,\n      \"nama_kategori\": \"Makanan Ringan\"\n    },\n    \"nama_produk\": \"Keripik Singkong Original\",\n    \"slug\": \"keripik-singkong-original-x9y8z7\",\n    \"harga\": 12000,\n    \"stok\": 15,\n    \"status_stok\": \"tersedia\",\n    \"deskripsi\": \"Keripik singkong renyah tanpa pengawet.\",\n    \"foto_url\": null,\n    \"created_at\": \"2026-12-15T12:10:00.000000Z\",\n    \"updated_at\": \"2026-12-15T12:10:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. PUT Ubah Produk",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_produk\": \"Keripik Singkong Balado\",\n  \"harga\": 13500,\n  \"stok\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/4",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "4"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK — Produk Diperbarui",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_produk\": \"Keripik Singkong Balado\",\n  \"harga\": 13500,\n  \"stok\": 20\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk", "4"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 4,\n    \"kategori_id\": 1,\n    \"kategori\": {\n      \"id\": 1,\n      \"nama_kategori\": \"Makanan Ringan\"\n    },\n    \"nama_produk\": \"Keripik Singkong Balado\",\n    \"slug\": \"keripik-singkong-balado-q4w5e6\",\n    \"harga\": 13500,\n    \"stok\": 20,\n    \"status_stok\": \"tersedia\",\n    \"deskripsi\": \"Keripik singkong renyah tanpa pengawet.\",\n    \"foto_url\": null,\n    \"created_at\": \"2026-12-15T12:10:00.000000Z\",\n    \"updated_at\": \"2026-12-15T12:15:00.000000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. DELETE Hapus Produk",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/4",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "4"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK — Produk Dihapus",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk", "4"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil dihapus.\",\n  \"data\": {\n    \"deleted_id\": 4\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. POST Restock Produk (Aturan Bisnis)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jumlah\": 30\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/3/restock",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "3", "restock"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK — Stok Bertambah",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jumlah\": 30\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk/3/restock",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk", "3", "restock"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Stok produk berhasil ditambah sebanyak 30 unit.\",\n  \"data\": {\n    \"stok_sebelumnya\": 25,\n    \"ditambahkan\": 30,\n    \"stok_sekarang\": 55,\n    \"produk\": {\n      \"id\": 3,\n      \"kategori_id\": 1,\n      \"nama_produk\": \"Basreng Pedas Daun Jeruk\",\n      \"harga\": 15000,\n      \"stok\": 55,\n      \"status_stok\": \"tersedia\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. GET Produk Tidak Ditemukan (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/99999",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "99999"]
+        }
+      },
+      "response": [
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk", "99999"]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": false,\n  \"message\": \"Produk tidak ditemukan.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. POST Validasi Gagal (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_produk\": \"\",\n  \"harga\": 50,\n  \"stok\": -1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"]
+        }
+      },
+      "response": [
+        {
+          "name": "422 Unprocessable Entity",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_produk\": \"\",\n  \"harga\": 50,\n  \"stok\": -1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/produk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produk"]
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validasi input gagal.\",\n  \"data\": {\n    \"errors\": {\n      \"kategori_id\": [\"The kategori id field is required.\"],\n      \"nama_produk\": [\"The nama produk field is required.\"],\n      \"harga\": [\"The harga field must be at least 100.\"],\n      \"stok\": [\"The stok field must be at least 0.\"]\n    }\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
