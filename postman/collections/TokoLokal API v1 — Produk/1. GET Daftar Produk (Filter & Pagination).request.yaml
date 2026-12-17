@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk?q=Basreng&kategori_id=1&per_page=10&page=1"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+queryParams:
+  q: Basreng
+  kategori_id: "1"
+  per_page: "10"
+  page: "1"
+auth:
+  type: bearer
+  credentials:
+    token: 8|fbsl12NsrxqR4PdGK8ld6kJqI1ZifN7Vi05TLANU569e5a97
+examples: ./.resources/1. GET Daftar Produk (Filter & Pagination).resources/examples
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk/99999"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+examples: ./.resources/7. GET Produk Tidak Ditemukan (404).resources/examples
+order: 7000

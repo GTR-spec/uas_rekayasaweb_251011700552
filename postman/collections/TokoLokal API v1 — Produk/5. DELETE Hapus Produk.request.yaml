@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk/4"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+examples: ./.resources/5. DELETE Hapus Produk.resources/examples
+order: 5000

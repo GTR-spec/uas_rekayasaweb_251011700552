@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/api/v1/produk"
+  method: POST
+  body:
+    type: text
+    content: |-
+      {
+        "kategori_id": 1,
+        "nama_produk": "Keripik Singkong Original",
+        "harga": 12000,
+        "stok": 15,
+        "deskripsi": "Keripik singkong renyah tanpa pengawet."
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "Produk berhasil ditambahkan.",
+        "data": {
+          "id": 4,
+          "kategori_id": 1,
+          "kategori": {
+            "id": 1,
+            "nama_kategori": "Makanan Ringan"
+          },
+          "nama_produk": "Keripik Singkong Original",
+          "slug": "keripik-singkong-original-x9y8z7",
+          "harga": 12000,
+          "stok": 15,
+          "status_stok": "tersedia",
+          "deskripsi": "Keripik singkong renyah tanpa pengawet.",
+          "foto_url": null,
+          "created_at": "2026-12-15T12:10:00.000000Z",
+          "updated_at": "2026-12-15T12:10:00.000000Z"
+        }
+      }
+order: 1000

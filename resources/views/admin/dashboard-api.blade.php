@@ -25,7 +25,6 @@
         </div>
     </div>
 
-    {{-- Ringkasan Statistik --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-white p-4 rounded shadow">
             <p class="text-xs text-gray-500">Total Produk Terdaftar</p>
@@ -41,7 +40,6 @@
         </div>
     </div>
 
-    {{-- Filter --}}
     <div class="bg-white p-4 rounded shadow flex flex-wrap gap-3 items-center">
         <input id="filterQuery" type="text" placeholder="Cari nama/deskripsi..."
                class="border rounded px-3 py-2 text-sm flex-1 min-w-[200px]">
@@ -55,18 +53,15 @@
         </button>
     </div>
 
-    {{-- Indikator Loading --}}
     <div id="loadingBox" class="hidden bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded text-sm">
         Memuat data produk dari API...
     </div>
 
-    {{-- Penanganan Galat --}}
     <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded text-sm">
         <p class="font-semibold">Gagal memuat data</p>
         <p id="errorMessage" class="mt-1"></p>
     </div>
 
-    {{-- Daftar Terbaru --}}
     <div class="bg-white p-6 rounded shadow overflow-x-auto">
         <h2 class="text-lg font-semibold mb-4">Daftar Produk Terbaru</h2>
         <table class="w-full border-collapse text-sm">

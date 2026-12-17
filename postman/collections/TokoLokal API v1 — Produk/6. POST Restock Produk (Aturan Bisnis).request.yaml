@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk/3/restock"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "jumlah": 30
+    }
+examples: ./.resources/6. POST Restock Produk (Aturan Bisnis).resources/examples
+order: 6000

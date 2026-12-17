@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: c4bf53b1-61fe-494d-828e-9312223716bf
+
+localResources:
+  collections:
+    - ../TokoLokal_API_v1.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/TokoLokal API v1 — Produk: b7c60aca-757d-429e-9cec-27bc39d0fed6

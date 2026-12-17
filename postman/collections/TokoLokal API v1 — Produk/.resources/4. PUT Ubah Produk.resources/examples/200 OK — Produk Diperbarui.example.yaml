@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/api/v1/produk/4"
+  method: PUT
+  body:
+    type: text
+    content: |-
+      {
+        "nama_produk": "Keripik Singkong Balado",
+        "harga": 13500,
+        "stok": 20
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "Produk berhasil diperbarui.",
+        "data": {
+          "id": 4,
+          "kategori_id": 1,
+          "kategori": {
+            "id": 1,
+            "nama_kategori": "Makanan Ringan"
+          },
+          "nama_produk": "Keripik Singkong Balado",
+          "slug": "keripik-singkong-balado-q4w5e6",
+          "harga": 13500,
+          "stok": 20,
+          "status_stok": "tersedia",
+          "deskripsi": "Keripik singkong renyah tanpa pengawet.",
+          "foto_url": null,
+          "created_at": "2026-12-15T12:10:00.000000Z",
+          "updated_at": "2026-12-15T12:15:00.000000Z"
+        }
+      }
+order: 1000

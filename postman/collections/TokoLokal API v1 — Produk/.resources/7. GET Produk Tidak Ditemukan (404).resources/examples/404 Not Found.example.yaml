@@ -1,0 +1,16 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/api/v1/produk/99999"
+  method: GET
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "message": "Produk tidak ditemukan.",
+        "data": null
+      }
+order: 1000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "nama_produk": "",
+      "harga": 50,
+      "stok": -1
+    }
+examples: ./.resources/8. POST Validasi Gagal (422).resources/examples
+order: 8000

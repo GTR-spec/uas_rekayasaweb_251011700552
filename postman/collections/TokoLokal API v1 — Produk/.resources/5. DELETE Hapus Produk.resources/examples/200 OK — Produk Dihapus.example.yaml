@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/api/v1/produk/4"
+  method: DELETE
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "Produk berhasil dihapus.",
+        "data": {
+          "deleted_id": 4
+        }
+      }
+order: 1000

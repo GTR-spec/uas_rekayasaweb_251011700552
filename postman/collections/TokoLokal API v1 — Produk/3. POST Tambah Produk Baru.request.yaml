@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "kategori_id": 1,
+      "nama_produk": "Keripik Singkong Original",
+      "harga": 12000,
+      "stok": 15,
+      "deskripsi": "Keripik singkong renyah tanpa pengawet."
+    }
+examples: ./.resources/3. POST Tambah Produk Baru.resources/examples
+order: 3000

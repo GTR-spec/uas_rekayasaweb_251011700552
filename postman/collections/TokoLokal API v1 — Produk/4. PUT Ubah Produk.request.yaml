@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/produk/4"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "nama_produk": "Keripik Singkong Balado",
+      "harga": 13500,
+      "stok": 20
+    }
+examples: ./.resources/4. PUT Ubah Produk.resources/examples
+order: 4000

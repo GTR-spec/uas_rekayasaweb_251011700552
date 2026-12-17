@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/api/v1/produk"
+  method: POST
+  body:
+    type: text
+    content: |-
+      {
+        "nama_produk": "",
+        "harga": 50,
+        "stok": -1
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "message": "Validasi input gagal.",
+        "data": {
+          "errors": {
+            "kategori_id": ["The kategori id field is required."],
+            "nama_produk": ["The nama produk field is required."],
+            "harga": ["The harga field must be at least 100."],
+            "stok": ["The stok field must be at least 0."]
+          }
+        }
+      }
+order: 1000

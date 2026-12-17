@@ -1,0 +1,6 @@
+$kind: collection
+description: Dokumentasi RESTful API v1 entitas Produk untuk aplikasi TokoLokal.
+variables:
+  base_url: http://127.0.0.1:8000
+  token: YOUR_SANCTUM_BEARER_TOKEN
+  produk_id: ""
