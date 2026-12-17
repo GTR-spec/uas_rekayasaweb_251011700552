@@ -24,5 +24,5 @@
 
 1. **Clone repositori**
    ```bash
-   git clone <url-repositori-anda>
+   git clone (https://github.com/GTR-spec/uas_rekayasaweb_251011700552)
    cd uas_rekayasaweb_251011700552
